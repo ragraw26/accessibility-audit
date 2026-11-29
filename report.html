@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessibility Gap Audit, Closing the Accessibility Gap in American Entertainment</title>
+<meta name="description" content="An open-source measurement tool surfacing where caption and audio description data is missing across U.S. streaming platforms.">
+<style>
+  :root{
+    --paper:#F7F5F0;
+    --paper-raised:#FFFFFF;
+    --ink:#1C1B19;
+    --ink-soft:#4A4742;
+    --rule:#D8D3C6;
+    --rule-strong:#A8A192;
+    --redact:#1C1B19;
+    --flag-amber:#9C5B1E;
+    --flag-amber-bg:#F3E6D4;
+    --flag-green:#2F5D3A;
+    --flag-green-bg:#E3EBE0;
+    --flag-red:#7A2E2E;
+    --flag-red-bg:#F1E2DF;
+    --serif: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --mono: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+
+  a{color:var(--ink); text-decoration-color:var(--rule-strong); text-underline-offset:3px;}
+  a:hover{color:var(--flag-amber);}
+  a:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:2px solid var(--flag-amber);
+    outline-offset:3px;
+  }
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- MASTHEAD ---------- */
+  header.masthead{
+    border-bottom:3px solid var(--ink);
+    padding:44px 0 22px;
+  }
+  .masthead-row{
+    display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px;
+  }
+  .masthead-row > *{margin-right:10px;}
+  .masthead-row > *:last-child{margin-right:0;}
+  .doc-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  h1.title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(30px,5vw,46px);
+    line-height:1.08;
+    margin:14px 0 6px;
+    letter-spacing:-0.01em;
+  }
+  .subtitle{
+    font-family:var(--sans);
+    font-size:16px;
+    color:var(--ink-soft);
+    max-width:640px;
+    margin:0;
+  }
+  .byline{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:18px;
+    display:flex; flex-wrap:wrap;
+    align-items:baseline;
+  }
+  .byline span{white-space:nowrap;}
+  .byline span:not(:last-child)::after{
+    content:"\00a0\00a0\00b7\00a0\00a0";
+    color:var(--rule-strong);
+  }
+
+  /* ---------- SECTION RHYTHM ---------- */
+  section{padding:52px 0;}
+  section + section{border-top:1px solid var(--rule);}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--flag-amber);
+    margin:0 0 12px;
+  }
+  h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(22px,3vw,28px);
+    margin:0 0 18px;
+    letter-spacing:-0.005em;
+  }
+  p{font-size:17px; color:var(--ink); max-width:680px;}
+  p.lede{font-size:19px; color:var(--ink-soft);}
+
+  /* ---------- STAT STRIP ---------- */
+  .stat-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--rule-strong);
+    background:var(--paper-raised);
+  }
+  .stat{
+    padding:22px 18px;
+    border-right:1px solid var(--rule);
+  }
+  .stat:last-child{border-right:none;}
+  .stat-num{
+    font-family:var(--mono);
+    font-size:clamp(26px,4vw,34px);
+    font-weight:600;
+    line-height:1;
+    color:var(--flag-amber);
+  }
+  .stat-label{
+    font-family:var(--sans);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:8px;
+    line-height:1.4;
+  }
+  @media (max-width:680px){
+    .stat-strip{grid-template-columns:1fr 1fr;}
+    .stat{border-bottom:1px solid var(--rule);}
+  }
+
+  /* ---------- TABLE / LEDGER ---------- */
+  .ledger-frame{
+    border:1px solid var(--rule-strong);
+    background:var(--paper-raised);
+    overflow-x:auto;
+  }
+  table.ledger{
+    width:100%;
+    border-collapse:collapse;
+    font-family:var(--mono);
+    font-size:13px;
+    min-width:760px;
+  }
+  table.ledger thead th{
+    text-align:left;
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    padding:14px 14px;
+    border-bottom:2px solid var(--ink);
+    background:var(--paper);
+    position:sticky; top:0;
+  }
+  table.ledger td{
+    padding:13px 14px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+    white-space:nowrap;
+  }
+  table.ledger td.title-cell{
+    font-family:var(--serif);
+    font-size:14.5px;
+    white-space:normal;
+    max-width:220px;
+  }
+  table.ledger tbody tr:hover{background:#FBFAF6;}
+
+  .flag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:3px 9px;
+    border-radius:2px;
+    font-size:11.5px;
+    font-weight:600;
+  }
+  .flag-yes{background:var(--flag-green-bg); color:var(--flag-green);}
+  .flag-no{background:var(--flag-red-bg); color:var(--flag-red);}
+  .flag-unknown{
+    background:var(--redact);
+    color:var(--redact);
+    position:relative;
+    letter-spacing:0.08em;
+  }
+  .flag-unknown::before{
+    content:"UNKNOWN";
+    visibility:visible;
+    color:#E8E4D8;
+  }
+  .flag-unknown:hover{background:#33312c;}
+
+  .src-note{
+    font-family:var(--sans);
+    font-size:10.5px;
+    color:var(--ink-soft);
+    margin-top:2px;
+    white-space:normal;
+  }
+
+  /* ---------- CALLOUT ---------- */
+  .callout{
+    border-left:3px solid var(--flag-amber);
+    background:var(--flag-amber-bg);
+    padding:18px 22px;
+    margin:26px 0;
+    font-family:var(--sans);
+    font-size:14.5px;
+    color:#5C3A14;
+    max-width:680px;
+  }
+  .callout strong{color:var(--flag-amber);}
+
+  /* ---------- METHOD LIST ---------- */
+  .method-list{
+    list-style:none;
+    margin:0; padding:0;
+    border-top:1px solid var(--rule);
+  }
+  .method-list li{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:18px;
+    padding:18px 0;
+    border-bottom:1px solid var(--rule);
+    align-items:baseline;
+  }
+  .method-list .src{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--flag-amber);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .method-list p{margin:0; font-size:15.5px;}
+  @media (max-width:560px){
+    .method-list li{grid-template-columns:1fr;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:3px solid var(--ink);
+    padding:36px 0 50px;
+    font-family:var(--sans);
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  footer .links{display:flex; gap:22px; flex-wrap:wrap; margin-bottom:16px;}
+  footer .links a{font-weight:600; color:var(--ink); margin-right:22px;}
+  footer .links a:last-child{margin-right:0;}
+
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:26px;}
+  .cta{
+    font-family:var(--sans);
+    font-size:13.5px;
+    font-weight:600;
+    padding:11px 18px;
+    border:1px solid var(--ink);
+    color:var(--ink);
+    background:transparent;
+    display:inline-block;
+  }
+  .cta:hover{background:var(--ink); color:var(--paper);}
+  .cta.primary{background:var(--ink); color:var(--paper);}
+  .cta.primary:hover{background:var(--flag-amber); border-color:var(--flag-amber); color:#fff;}
+
+  ::selection{background:var(--flag-amber); color:#fff;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <span class="doc-label">Prototype v0.1, Sample Data</span>
+      <span class="doc-label" id="generated-stamp">Generated -</span>
+    </div>
+    <h1 class="title">Closing the Accessibility Gap in American Entertainment</h1>
+    <p class="subtitle">A small, honest audit of where caption and audio-description data is missing or undocumented across U.S. streaming platforms, every number here comes from public sources anyone can check.</p>
+    <div class="byline">
+      <span>Rajat Agrawal</span>
+      <span>Data Engineering &amp; Analytics</span>
+      <span><a href="https://github.com/ragraw26" target="_blank" rel="noopener">github.com/ragraw26</a></span>
+      <span><a href="index.html">Try the interactive demo &rarr;</a></span>
+    </div>
+  </header>
+
+  <section id="problem">
+    <p class="eyebrow">The Problem</p>
+    <h2>Nobody measures this gap across the whole ecosystem.</h2>
+    <p class="lede">More than 50 million Americans have some degree of hearing loss. Over 8 million have a vision-related disability. Nearly 45 million speak Spanish at home. For a large share of these people, American streaming entertainment is functionally inaccessible: not because the content doesn't exist, but because accurate captions, audio description, and multilingual accessibility features are inconsistently available and almost never measured at a national, cross-platform level.</p>
+    <p>Some platforms have made real investments. Netflix in particular now has audio description on more than 8,000 titles. That's genuine progress, and this project doesn't dispute it. But one platform solving accessibility for its own catalog isn't the same as solving it for the thousands of titles and dozens of platforms that make up the rest of the American streaming ecosystem. This page shows a small, working proof of concept for the measurement layer that's currently missing.</p>
+  </section>
+
+  <section id="findings">
+    <p class="eyebrow">Sample Findings</p>
+    <h2>A small audit, run on public data.</h2>
+    <p>The numbers below come from a 10-title sample pulled through the prototype's audit engine, small on purpose, to demonstrate the method rather than claim national coverage. A production version would run this continuously across IMDb's full catalog of 10 million-plus titles and every major U.S. platform.</p>
+
+    <div class="stat-strip" id="stat-strip"></div>
+
+    <div class="callout" id="callout-note"></div>
+  </section>
+
+  <section id="ledger">
+    <p class="eyebrow">The Scorecard</p>
+    <h2>Title-by-title, platform-by-platform.</h2>
+    <p>Each row is one title on one platform. <span class="flag flag-unknown" style="vertical-align:middle;"></span> means no public documentation was found for that field, which is itself a finding, not a gap in this tool. Nobody is currently tracking this systematically.</p>
+
+    <div class="ledger-frame">
+      <table class="ledger" id="ledger-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Platform</th>
+            <th>Language</th>
+            <th>Captions</th>
+            <th>Audio Description</th>
+            <th>Accessible Languages</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="method">
+    <p class="eyebrow">Methodology</p>
+    <h2>Where the data comes from.</h2>
+    <ul class="method-list">
+      <li>
+        <span class="src">TMDb</span>
+        <p>Title metadata, genre, original language, U.S. streaming platform availability, pulled from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database</a>, a free, community-maintained, public API. No proprietary IMDb or Amazon internal data is used anywhere in this project.</p>
+      </li>
+      <li>
+        <span class="src">ADP</span>
+        <p>Audio-description presence is cross-checked against the <a href="https://adp.acb.org" target="_blank" rel="noopener">Audio Description Project</a>, a real, authoritative public directory run by the American Council of the Blind, discovered while building this prototype, and the better source of record for this specific field going forward.</p>
+      </li>
+      <li>
+        <span class="src">Manual</span>
+        <p>Caption presence and per-title language breakdowns, which ADP doesn't track structurally, are compiled by hand from platform help-center pages for this small sample, exactly the unscalable process a production version of this tool is designed to replace.</p>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="https://github.com/ragraw26/accessibility-audit" target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="docs/literature_review.md" target="_blank" rel="noopener">Literature Review</a>
+      <a href="prototype/accessibility_audit.py" target="_blank" rel="noopener">Audit Engine Source</a>
+    </div>
+    <p>This is a prototype built on public data only. It is not affiliated with, and does not use any proprietary data from, any current or former employer. Sample size is intentionally small to demonstrate methodology, not to claim comprehensive national coverage.</p>
+    <div class="cta-row">
+      <a class="cta primary" href="https://github.com/ragraw26" target="_blank" rel="noopener">View on GitHub</a>
+      <a class="cta" href="mailto:" target="_blank" rel="noopener">Get in touch</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const DATA = {"generated_at": "2026-06-18T00:51:15.056502+00:00", "methodology": "Title and platform-availability metadata from TMDb (public API). Accessibility (captions/audio description) data manually compiled from public platform help-center pages. See ACCESSIBILITY_SOURCES in source code for citations.", "summary": {"total_platform_title_pairs": 12, "pct_with_no_documented_caption_info": 33.3, "pct_with_no_documented_audio_description_info": 33.3, "pct_confirmed_missing_audio_description": 16.7, "non_english_titles_missing_native_language_accessibility": 0, "note": "This summary is illustrative at small sample size (n=12 platform-title pairs from 10 titles). The proposed production platform would compute these statistics across IMDb's full 10M+ title catalog and all major US platforms, continuously, rather than as a one-time manual snapshot."}, "rows": [{"title": "The Godfather", "media_type": "movie", "original_language": "en", "genres": "Drama", "release_date": null, "platform": "Netflix", "captions_documented": true, "audio_description_documented": false, "audio_description_source": "manual public research", "accessible_languages": "en, es", "data_source": "TMDb (metadata) + manual public research (accessibility)"}, {"title": "The Godfather", "media_type": "movie", "original_language": "en", "genres": "Drama", "release_date": null, "platform": "Max", "captions_documented": true, "audio_description_documented": true, "audio_description_source": "manual public research", "accessible_languages": "en", "data_source": "TMDb (metadata) + manual public research (accessibility)"}, {"title": "Forrest Gump", "media_type": "movie", "original_language": "en", "genres": "Drama", "release_date": null, "platform": "Netflix", "captions_documented": true, "audio_description_documented": true, "audio_description_source": "manual public research", "accessible_languages": "en, es, fr", "data_source": "TMDb (metadata) + manual public research (accessibility)"}, {"title": "Breaking Bad", "media_type": "tv", "original_language": "en", "genres": "Drama", "release_date": null, "platform": "Netflix", "captions_documented": true, "audio_description_documented": true, "audio_description_source": "manual public research", "accessible_languages": "en, es, pt", "data_source": "TMDb (metadata) + manual public research (accessibility)"}, {"title": "The Boys", "media_type": "tv", "original_language": "en", "genres": "Drama", "release_date": null, "platform": "Max", "captions_documented": true, "audio_description_documented": true, "audio_description_source": "manual public research", "accessible_languages": "en", "data_source": "TMDb (metadata) + manual public research (accessibility)"}, {"title": "The Boys", "media_type": "tv", "original_language": "en", "genres": "Drama", "release_date": null, "platform": "Amazon Prime Video", "captions_documented": true, "audio_description_documented": true, "audio_description_source": "manual public research", "accessible_languages": "en, es", "data_source": "TMDb (metadata) + manual public research (accessibility)"}, {"title": "Meg 2: The Trench", "media_type": "movie", "original_language": "en", "genres": "Drama", "release_date": null, "platform": "Max", "captions_documented": "UNKNOWN", "audio_description_documented": "UNKNOWN", "audio_description_source": "no source found", "accessible_languages": "", "data_source": "TMDb (metadata) + no source found (accessibility)"}, {"title": "The Last of Us", "media_type": "tv", "original_language": "en", "genres": "Drama", "release_date": null, "platform": "Max", "captions_documented": "UNKNOWN", "audio_description_documented": "UNKNOWN", "audio_description_source": "no source found", "accessible_languages": "", "data_source": "TMDb (metadata) + no source found (accessibility)"}, {"title": "Avatar: The Way of Water", "media_type": "movie", "original_language": "en", "genres": "Drama", "release_date": null, "platform": "Disney Plus", "captions_documented": "UNKNOWN", "audio_description_documented": "UNKNOWN", "audio_description_source": "no source found", "accessible_languages": "", "data_source": "TMDb (metadata) + no source found (accessibility)"}, {"title": "Mi Vida Loca", "media_type": "movie", "original_language": "es", "genres": "Drama", "release_date": null, "platform": "Tubi", "captions_documented": "UNKNOWN", "audio_description_documented": "UNKNOWN", "audio_description_source": "no source found", "accessible_languages": "", "data_source": "TMDb (metadata) + no source found (accessibility)"}, {"title": "Money Heist", "media_type": "tv", "original_language": "es", "genres": "Drama", "release_date": null, "platform": "Netflix", "captions_documented": true, "audio_description_documented": true, "audio_description_source": "manual public research", "accessible_languages": "es, en", "data_source": "TMDb (metadata) + manual public research (accessibility)"}, {"title": "Your Name.", "media_type": "movie", "original_language": "ja", "genres": "Drama", "release_date": null, "platform": "Netflix", "captions_documented": true, "audio_description_documented": false, "audio_description_source": "manual public research", "accessible_languages": "ja, en", "data_source": "TMDb (metadata) + manual public research (accessibility)"}]};
+
+  // Generated timestamp
+  document.getElementById('generated-stamp').textContent =
+    'Generated, ' + new Date(DATA.generated_at).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+
+  // Stat strip
+  const s = DATA.summary;
+  const stats = [
+    { num: s.total_platform_title_pairs, label: 'Platform-title pairs audited in this sample' },
+    { num: s.pct_with_no_documented_caption_info + '%', label: 'Have no public caption documentation found' },
+    { num: s.pct_with_no_documented_audio_description_info + '%', label: 'Have no public audio-description documentation found' },
+    { num: s.pct_confirmed_missing_audio_description + '%', label: 'Confirmed missing audio description' },
+  ];
+  document.getElementById('stat-strip').innerHTML = stats.map(st =>
+    `<div class="stat"><div class="stat-num">${st.num}</div><div class="stat-label">${st.label}</div></div>`
+  ).join('');
+
+  document.getElementById('callout-note').innerHTML =
+    `<strong>Why this sample is small:</strong> ${s.note}`;
+
+  // Ledger table
+  function flagCell(value, sourceLabel){
+    if (value === true) {
+      return `<span class="flag flag-yes">YES</span>` + (sourceLabel ? `<div class="src-note">${sourceLabel}</div>` : '');
+    }
+    if (value === false) {
+      return `<span class="flag flag-no">NO</span>` + (sourceLabel ? `<div class="src-note">${sourceLabel}</div>` : '');
+    }
+    return `<span class="flag flag-unknown" title="No public documentation found"></span>`;
+  }
+
+  const tbody = document.getElementById('ledger-body');
+  tbody.innerHTML = DATA.rows.map(row => `
+    <tr>
+      <td class="title-cell">${row.title}</td>
+      <td>${row.platform}</td>
+      <td>${row.original_language || '-'}</td>
+      <td>${flagCell(row.captions_documented)}</td>
+      <td>${flagCell(row.audio_description_documented, row.audio_description_source)}</td>
+      <td>${row.accessible_languages || '-'}</td>
+    </tr>
+  `).join('');
+</script>
+
+</body>
+</html>

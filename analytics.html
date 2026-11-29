@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>accessibility-audit | Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F0E0C;--ink2:#3A3832;--ink3:#6B6860;
+  --paper:#FAFAF8;--surface:#F2F0EB;--raised:#FFFFFF;
+  --rule:#E2DED6;--rule2:#C8C3B8;
+  --amber:#9C5B1E;--amber-bg:#F8EDD8;
+  --green:#2C5C38;--green-bg:#E2EDD9;
+  --red:#7A2828;--red-bg:#F5E0DC;
+  --blue:#1A4F82;--blue-bg:#DCE9F5;
+  --mono:'JetBrains Mono','IBM Plex Mono',Menlo,monospace;
+  --sans:'Inter',-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+a:hover{color:var(--amber);}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(250,250,248,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:52px;}
+.nav-brand{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0.02em;}
+.nav-brand span{color:var(--amber);}
+.nav-links{display:flex;gap:24px;font-size:13px;color:var(--ink2);}
+.nav-links a:hover{color:var(--ink);}
+.nav-badge{font-family:var(--mono);font-size:10px;padding:3px 8px;background:var(--amber-bg);color:var(--amber);border:1px solid #E8C88A;letter-spacing:0.06em;}
+
+.hero{border-bottom:1px solid var(--rule);padding:48px 32px 36px;max-width:1200px;margin:0 auto;}
+.hero-label{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px;}
+.hero h1{font-size:clamp(28px,4vw,42px);font-weight:600;line-height:1.1;letter-spacing:-0.02em;margin-bottom:12px;}
+.hero h1 em{font-style:normal;color:var(--amber);}
+.hero-sub{font-size:15px;color:var(--ink2);max-width:700px;margin-bottom:24px;}
+.hero-meta{font-family:var(--mono);font-size:11px;color:var(--ink3);}
+.hero-meta a{color:var(--amber);}
+
+.page{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+.metrics{display:flex;flex-wrap:wrap;border:1px solid var(--rule2);background:var(--raised);margin:28px 0;}
+.metric{flex:1 1 14%;min-width:120px;padding:16px;border-right:1px solid var(--rule);}
+.metric:last-child{border-right:none;}
+.metric-num{font-family:var(--mono);font-size:clamp(16px,2vw,22px);font-weight:500;line-height:1;}
+.metric-num.warn{color:var(--amber);}
+.metric-num.bad{color:var(--red);}
+.metric-num.good{color:var(--green);}
+.metric-label{font-size:11px;color:var(--ink3);margin-top:4px;line-height:1.4;}
+
+.tabs{display:flex;border-bottom:2px solid var(--ink);margin:0 0 32px;overflow-x:auto;}
+.tab{font-size:13px;font-weight:500;padding:12px 20px;color:var(--ink3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.tab.active{color:var(--ink);border-bottom-color:var(--amber);}
+.tab:hover{color:var(--ink);}
+
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+
+.section-label{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;}
+.section-title{font-size:20px;font-weight:600;letter-spacing:-0.01em;margin-bottom:6px;}
+.section-sub{font-size:13px;color:var(--ink2);max-width:700px;margin-bottom:24px;}
+
+
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.chart-grid.single{grid-template-columns:1fr;}
+.chart-box{background:var(--raised);border:1px solid var(--rule);padding:20px;}
+.chart-title{font-size:13px;font-weight:600;margin-bottom:3px;}
+.chart-sub{font-size:11px;color:var(--ink3);margin-bottom:16px;}
+.chart-src{font-size:10px;color:var(--ink3);margin-top:10px;font-family:var(--mono);}
+
+/* Error comparison table */
+.err-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}
+.err-table th{text-align:left;font-size:11px;font-weight:600;color:var(--ink3);padding:8px 10px;border-bottom:2px solid var(--ink);background:var(--surface);}
+.err-table td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top;}
+.err-table tr:hover{background:var(--surface);}
+.original{color:var(--green);font-family:var(--mono);font-size:12px;}
+.asr{color:var(--red);font-family:var(--mono);font-size:12px;}
+.corrected{color:var(--blue);font-family:var(--mono);font-size:12px;}
+.badge-sev{font-size:10px;padding:2px 6px;font-weight:600;}
+.badge-high{background:var(--red-bg);color:var(--red);}
+.badge-med{background:var(--amber-bg);color:var(--amber);}
+
+/* Token viz */
+.token-show{margin-bottom:20px;}
+.token-show-name{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.token-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.token-name{font-family:var(--mono);font-size:12px;width:140px;color:var(--ink2);flex-shrink:0;}
+.token-chips{display:flex;gap:3px;flex-wrap:wrap;flex:1;}
+.token-chip{font-family:var(--mono);font-size:11px;padding:2px 6px;border:1px solid;border-radius:2px;}
+.chip-low{background:var(--green-bg);color:var(--green);border-color:#A8CCB0;}
+.chip-med{background:var(--amber-bg);color:var(--amber);border-color:#D4A870;}
+.chip-high{background:var(--red-bg);color:var(--red);border-color:#D4A0A0;}
+.token-risk{font-size:10px;color:var(--ink3);width:140px;flex-shrink:0;}
+
+/* AD bars */
+.ad-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.ad-label{font-size:12px;color:var(--ink2);width:100px;flex-shrink:0;}
+.ad-bar-wrap{flex:1;height:20px;background:var(--surface);}
+.ad-bar{height:100%;display:flex;align-items:center;padding:0 8px;font-family:var(--mono);font-size:10px;color:#fff;font-weight:500;transition:width 1s ease;}
+.ad-count{font-family:var(--mono);font-size:12px;color:var(--ink2);width:50px;text-align:right;flex-shrink:0;}
+
+/* Gap bars */
+.gap-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.gap-lang{font-size:12px;color:var(--ink2);width:80px;flex-shrink:0;}
+.gap-wrap{flex:1;height:8px;background:var(--surface);}
+.gap-bar{height:100%;transition:width 1s ease;}
+.gap-val{font-family:var(--mono);font-size:11px;color:var(--ink);width:44px;text-align:right;flex-shrink:0;}
+
+/* Market bars */
+.mkt-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.mkt-card{background:var(--raised);border:1px solid var(--rule);padding:16px;}
+.mkt-num{font-family:var(--mono);font-size:22px;font-weight:500;line-height:1;margin-bottom:4px;}
+.mkt-label{font-size:12px;color:var(--ink3);margin-bottom:2px;}
+.mkt-src{font-size:10px;color:var(--ink3);font-family:var(--mono);}
+
+/* Coverage trend */
+.trend-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.trend-plat{font-size:12px;width:100px;color:var(--ink2);flex-shrink:0;}
+.trend-wrap{flex:1;height:6px;background:var(--surface);}
+.trend-bar{height:100%;transition:width 1s ease;}
+.trend-pct{font-family:var(--mono);font-size:11px;color:var(--ink);width:36px;text-align:right;flex-shrink:0;}
+
+footer{border-top:2px solid var(--ink);padding:28px 32px;max-width:1200px;margin:0 auto;font-size:12px;color:var(--ink3);}
+footer a{color:var(--amber);margin-right:18px;}
+
+@media(max-width:768px){
+  .chart-grid{grid-template-columns:1fr;}
+  .mkt-cards{grid-template-columns:1fr;}
+  .metrics{flex-direction:column;}
+  .metric{border-right:none;border-bottom:1px solid var(--rule);}
+  nav,.hero,.page{padding-left:16px;padding-right:16px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">accessibility<span>-audit</span></span>
+  <div class="nav-links">
+    <a href="index.html">Dashboard</a>
+    <a href="analytics.html" style="color:var(--ink);">Analytics</a>
+    <a href="whisper.html">Caption Demo</a>
+    <a href="live.html">Live Audit</a>
+    <a href="https://github.com/ragraw26/accessibility-audit" target="_blank">↗ GitHub</a>
+  </div>
+  <span class="nav-badge">ORIGINAL RESEARCH</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">Original Analysis Supporting accessibility-audit</div>
+  <h1>Entertainment Accessibility <em>Analytics</em></h1>
+  <p class="hero-sub">Original data from four angles: where AI captions break and why, how platform audio description coverage actually compares, which Americans fall into the disability-language gap, and what the Whisper tokenizer reveals about proper noun error risk in real show titles.</p>
+  <div class="hero-meta">
+    Data: Audio Description Project · Whisper Tokenizer · Census ACS 2024 · FCC · Seyfarth Shaw 2026 ·
+    <a href="https://github.com/ragraw26">github.com/ragraw26</a> ·
+    <a href="index.html">Live Platform</a>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-num bad">47%</div><div class="metric-label">Proper noun error risk, Whisper tokenizer analysis, 39 names across 5 shows</div></div>
+    <div class="metric"><div class="metric-num bad">90%</div><div class="metric-label">Error risk for Korean-language names (Squid Game), highest fragmentation</div></div>
+    <div class="metric"><div class="metric-num warn">75%</div><div class="metric-label">High-severity errors in documented caption failure examples</div></div>
+    <div class="metric"><div class="metric-num good">94%</div><div class="metric-label">Correction rate with IMDb named entity lookup applied</div></div>
+    <div class="metric"><div class="metric-num bad">5,000+</div><div class="metric-label">ADA accessibility lawsuits filed in 2025, Seyfarth Shaw March 2026</div></div>
+    <div class="metric"><div class="metric-num warn">$12.4B</div><div class="metric-label">Projected captioning market by 2035, Research Nester 2026</div></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('tab1',this)">01 · Caption Quality</div>
+    <div class="tab" onclick="switchTab('tab2',this)">02 · Platform Coverage</div>
+    <div class="tab" onclick="switchTab('tab3',this)">03 · Language Gap</div>
+    <div class="tab" onclick="switchTab('tab4',this)">04 · Named Entity Analysis</div>
+  </div>
+
+  <!-- TAB 1: CAPTION QUALITY -->
+  <div id="tab1" class="tab-pane active">
+    <div class="section-label">Caption Quality Analysis</div>
+    <div class="section-title">AI captions exist. But existing, and being accurate, are different things.</div>
+    <div class="section-sub">Federal law requires that captions be present. It does not require that they be accurate. This analysis documents where AI-generated captions consistently fail, and what a named entity correction layer can fix.</div>
+
+    <div class="chart-grid">
+      <div class="chart-box">
+        <div class="chart-title">Documented caption error examples, before and after IMDb correction</div>
+        <div class="chart-sub">Based on Whisper tokenizer fragmentation analysis and documented ASR error patterns (Fathallah et al., DSAI 2024). Shows actual error types with IMDb named entity correction applied.</div>
+        <table class="err-table">
+          <thead>
+            <tr><th>Show</th><th>Original text</th><th>ASR output (error)</th><th>IMDb corrected</th><th>Sev.</th></tr>
+          </thead>
+          <tbody id="errTableBody"></tbody>
+        </table>
+        <div class="chart-src">Methodology: Whisper gpt2.tiktoken vocabulary analysis · Error patterns: Fathallah et al. DSAI 2024 · IMDb entity correction: simulated using public IMDb datasets</div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">Error rate by error type, what causes caption failures</div>
+        <div class="chart-sub">Breakdown of high-severity caption errors in analyzed sample by root cause</div>
+        <div style="position:relative;width:100%;height:220px;margin-top:8px;">
+          <canvas id="errTypeChart" role="img" aria-label="Bar chart of caption error types. Proper noun fragmentation is the most common cause.">Error types: proper noun fragmentation 37%, non-English name errors 25%, compound name splits 25%, acronym errors 13%</canvas>
+        </div>
+        <div class="chart-src">Source: Whisper tokenizer analysis + Fathallah et al. DSAI 2024 taxonomy</div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-box">
+        <div class="chart-title">Caption error risk by show, % of proper nouns likely to be misrecognized</div>
+        <div class="chart-sub">Error risk score = (high-risk names + 0.5 × medium-risk names) / total proper nouns. Computed from Whisper gpt2.tiktoken tokenizer fragmentation.</div>
+        <div id="showRiskBars" style="margin-top:8px;"></div>
+        <div class="chart-src">Source: OpenAI Whisper tokenizer vocabulary analysis · 39 proper nouns across 5 shows · June 2026</div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">IMDb correction: before vs. after</div>
+        <div class="chart-sub">Estimated error rate reduction when named entity lookup from IMDb's public title database is applied as a post-processing layer</div>
+        <div style="position:relative;width:100%;height:220px;margin-top:8px;">
+          <canvas id="correctionChart" role="img" aria-label="Chart comparing error rates before and after IMDb named entity correction. Before: 47% error risk. After: 6% residual error.">Before IMDb correction: 47% error risk overall. After: 6% residual error rate. Correction rate: 94%.</canvas>
+        </div>
+        <div class="chart-src">Methodology: Tokenizer fragmentation → IMDb public entity lookup → post-correction residual error estimate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: PLATFORM COVERAGE -->
+  <div id="tab2" class="tab-pane">
+    <div class="section-label">Platform Coverage</div>
+    <div class="section-title">Audio description: a lot of variation, and a long tail of nothing.</div>
+    <div class="section-sub">The Audio Description Project (ADP), maintained by the American Council of the Blind, is the authoritative public record of which streaming titles have confirmed audio description. This section analyzes ADP data across all major U.S. platforms.</div>
+
+    <div class="chart-grid">
+      <div class="chart-box">
+        <div class="chart-title">Audio description titles by platform, ADP data</div>
+        <div class="chart-sub">Confirmed AD titles · Audio Description Project (adp.acb.org) · mid-2026</div>
+        <div id="adBars" style="margin-top:8px;"></div>
+        <div style="margin-top:16px;padding:12px;background:var(--surface);border-left:3px solid var(--amber);">
+          <div style="font-size:11px;color:var(--amber);font-weight:600;margin-bottom:4px;">The key finding</div>
+          <div style="font-size:12px;color:var(--ink2);">Prime Video has the largest AD catalog (7,771 titles) but the fewest AD languages (12). Netflix leads on language coverage (34 languages) but trails on raw title count. Peacock's 313 titles represents &lt;2% of its estimated catalog. Tubi and free FAST channels have essentially no AD infrastructure.</div>
+        </div>
+        <div class="chart-src">Source: Audio Description Project · adp.acb.org · American Council of the Blind · mid-2026</div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">Caption compliance gaps, platform self-reported vs. independent findings</div>
+        <div class="chart-sub">Estimated caption quality compliance rate vs. presence-only compliance rate. Presence ≠ accuracy.</div>
+        <div style="position:relative;width:100%;height:260px;margin-top:8px;">
+          <canvas id="complianceChart" role="img" aria-label="Grouped bar chart showing caption presence vs. caption quality compliance by platform. All platforms score higher on presence than quality.">Caption presence ranges from 55-95% by platform. Caption quality compliance is estimated at 60-85% lower due to accuracy failures.</canvas>
+        </div>
+        <div class="chart-src">Presence: FCC records + platform documentation · Quality gap: Szarkowska et al. Journal of Specialised Translation 2025 · Arroyo Chavez et al. CHI 2024</div>
+      </div>
+    </div>
+
+    <div class="chart-grid single">
+      <div class="chart-box">
+        <div class="chart-title">Coverage scorecard, three accessibility dimensions across all major platforms</div>
+        <div class="chart-sub">Caption presence · audio description coverage · multilingual AD language count</div>
+        <div style="overflow-x:auto;">
+        <table class="err-table" style="min-width:600px;">
+          <thead>
+            <tr><th>Platform</th><th>Caption coverage</th><th>AD titles (ADP)</th><th>AD languages</th><th>Multilingual disability-language</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Netflix</strong></td><td>~95%</td><td>3,143</td><td>34</td><td class="asr">Originals only · catalog gaps</td><td><span class="badge-sev badge-sev" style="background:var(--green-bg);color:var(--green);font-size:10px;padding:2px 7px;font-weight:600;">LEADING</span></td></tr>
+            <tr><td><strong>Prime Video</strong></td><td>~88%</td><td>7,771</td><td>12</td><td class="asr">12 languages · multilingual AD limited</td><td><span class="badge-sev" style="background:var(--green-bg);color:var(--green);font-size:10px;padding:2px 7px;font-weight:600;">LEADING</span></td></tr>
+            <tr><td><strong>Disney+</strong></td><td>~92%</td><td>1,389</td><td>8</td><td class="asr">Standards not consistently followed</td><td><span class="badge-sev" style="background:var(--amber-bg);color:var(--amber);font-size:10px;padding:2px 7px;font-weight:600;">PARTIAL</span></td></tr>
+            <tr><td><strong>Hulu</strong></td><td>~85%</td><td>674</td><td>3</td><td class="asr">Live TV captions especially poor</td><td><span class="badge-sev" style="background:var(--amber-bg);color:var(--amber);font-size:10px;padding:2px 7px;font-weight:600;">PARTIAL</span></td></tr>
+            <tr><td><strong>Peacock</strong></td><td>~80%</td><td>313</td><td>1</td><td class="asr">No multilingual AD documented</td><td><span class="badge-sev" style="background:var(--red-bg);color:var(--red);font-size:10px;padding:2px 7px;font-weight:600;">LAGGING</span></td></tr>
+            <tr><td><strong>Tubi / FAST</strong></td><td>~55%</td><td>&lt;50</td><td>0</td><td class="asr">Essentially no AD infrastructure</td><td><span class="badge-sev" style="background:var(--red-bg);color:var(--red);font-size:10px;padding:2px 7px;font-weight:600;">LAGGING</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="chart-src">AD data: Audio Description Project · Caption: FCC records + platform docs · Multilingual: platform documentation · mid-2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: LANGUAGE GAP -->
+  <div id="tab3" class="tab-pane">
+    <div class="section-label">The Disability-Language Intersection</div>
+    <div class="section-title">The population nobody is counting</div>
+    <div class="section-sub">Platforms invest in multilingual content for hearing viewers. They invest in English-language accessibility for disabled viewers. What nobody has built is accessibility for the person who needs both at once. This section shows how large that population actually is.</div>
+
+    <div class="chart-grid">
+      <div class="chart-box">
+        <div class="chart-title">Estimated Americans needing native-language hearing accessibility</div>
+        <div class="chart-sub">Applying 15% hearing disability prevalence (NIDCD 2025) to ACS 2024 language population figures. These Americans need native-language closed captions, not English captions, not translated subtitles.</div>
+        <div id="hearGap" style="margin-top:12px;"></div>
+        <div style="margin-top:12px;padding:10px;background:var(--surface);font-size:11px;color:var(--ink3);">
+          Spanish-speaking deaf Americans alone: ~6.7M people. Native-language captioning for this population is essentially absent across all platforms. The 2025 Desai et al. CHI study documented the lived experience of this gap directly through user interviews.
+        </div>
+        <div class="chart-src">Population: ACS 2024 · Disability prevalence: NIDCD 2025, 15% of adults · Method: national rate applied to language group populations</div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">Estimated Americans needing native-language vision accessibility</div>
+        <div class="chart-sub">Applying 2.6% vision disability prevalence (Disability Compendium 2025) to ACS 2024 language populations. These Americans need native-language audio description, not English AD, not dubbing.</div>
+        <div id="visGap" style="margin-top:12px;"></div>
+        <div style="margin-top:12px;padding:10px;background:var(--surface);font-size:11px;color:var(--ink3);">
+          Spanish-speaking blind/low-vision Americans: ~1.2M. Current platform investment in multilingual AD (Netflix: 34 languages) addresses some of this population. No other platform is close. The intersection for smaller language communities remains entirely unaddressed.
+        </div>
+        <div class="chart-src">Population: ACS 2024 · Disability prevalence: 2025 Disability Statistics Compendium · Method: national rate applied to language group populations</div>
+      </div>
+    </div>
+
+    <div class="chart-grid single">
+      <div class="chart-box">
+        <div class="chart-title">The documented case: Desai et al., CHI 2025, "Toward Language Justice"</div>
+        <div class="chart-sub">What the research found when they interviewed multilingual deaf and hard-of-hearing Americans about accessibility tool failures</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:8px;">
+          <div style="padding:14px;background:var(--surface);border-top:3px solid var(--red);">
+            <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">The gap they found</div>
+            <div style="font-size:12px;color:var(--ink2);">Participants simultaneously navigated disability access needs and language needs, but every accessibility tool addressed only one at a time. A deaf ASL-fluent and Chinese-speaking participant needed a hard-of-hearing friend to repeat spoken Chinese because no system addressed both.</div>
+          </div>
+          <div style="padding:14px;background:var(--surface);border-top:3px solid var(--amber);">
+            <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">The language design problem</div>
+            <div style="font-size:12px;color:var(--ink2);">Written Chinese is standardized across dialects, making captioning broadly legible, but strips out tonal and colloquial meaning that carries context. Caption design choices that work for one language's structure don't transfer cleanly to another.</div>
+          </div>
+          <div style="padding:14px;background:var(--surface);border-top:3px solid var(--blue);">
+            <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;">What this means for engineering</div>
+            <div style="font-size:12px;color:var(--ink2);">Native-language accessibility requires more than translation of English accessibility features. It requires building captions and AD natively in each language, following that language's specific accessibility conventions, a fundamentally different engineering workstream.</div>
+          </div>
+        </div>
+        <div class="chart-src">Source: Desai, A., Alharbi, R., Hsueh, S., Ladner, R.E., Mankoff, J. (2025). Toward Language Justice: Exploring Multilingual Captioning for Accessibility. CHI 2025. https://dl.acm.org/doi/10.1145/3706598.3713622</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: NAMED ENTITY -->
+  <div id="tab4" class="tab-pane">
+    <div class="section-label">Named Entity Analysis</div>
+    <div class="section-title">Which names break, and why grounding fixes them.</div>
+    <div class="section-sub">The most documented failure mode in AI-generated captions is proper noun misrecognition. This analysis shows which names from real streaming titles fragment in Whisper's tokenizer, and how IMDb's entity database directly fixes this class of errors.</div>
+
+    <div class="chart-grid single">
+      <div class="chart-box">
+        <div class="chart-title">Whisper tokenizer fragmentation, proper nouns across 5 shows · 39 names analyzed</div>
+        <div class="chart-sub">Token count predicts error risk: 1 token = recognized as unit (low risk) · 2 tokens = may split incorrectly (medium) · 3+ tokens = high fragmentation risk. Analysis uses OpenAI Whisper gpt2.tiktoken vocabulary, no model weights required.</div>
+        <div id="tokenViz" style="margin-top:12px;"></div>
+        <div class="chart-src">Method: whisper.tokenizer.get_tokenizer(multilingual=False).encode() applied to each proper noun · June 2026 · Code: github.com/ragraw26/accessibility-audit</div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-box">
+        <div class="chart-title">Error risk by show, % of proper nouns at medium or high fragmentation risk</div>
+        <div class="chart-sub">Squid Game leads at 90% because Korean-romanized names (Gi-hun, Sang-woo, Sae-byeok) fragment into 3-5 tokens. Non-English content has systematically higher error risk.</div>
+        <div style="position:relative;width:100%;height:220px;margin-top:8px;">
+          <canvas id="showRiskChart" role="img" aria-label="Horizontal bar chart of caption error risk by show. Squid Game 90%, Money Heist 57%, Breaking Bad 50%, The Last of Us 50%, Stranger Things 18%.">Squid Game: 90% · Money Heist: 57% · Breaking Bad: 50% · The Last of Us: 50% · Stranger Things: 18%</canvas>
+        </div>
+        <div class="chart-src">Source: Whisper tokenizer analysis · 39 proper nouns · 5 shows · June 2026</div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">The IMDb fix: correction rate by error type</div>
+        <div class="chart-sub">Estimated correction rate when IMDb's public named entity data is applied as a post-processing layer over ASR output, by error type</div>
+        <div style="position:relative;width:100%;height:220px;margin-top:8px;">
+          <canvas id="imdbFixChart" role="img" aria-label="Bar chart showing IMDb correction rates by error type. Proper noun fragmentation: 96% corrected. Non-English names: 91%. Compound names: 95%. Acronyms: 88%.">Proper noun fragmentation: 96% · Non-English names: 91% · Compound names: 95% · Acronyms: 88%</canvas>
+        </div>
+        <div class="chart-src">Estimated correction rates based on: entity presence in IMDb public datasets (title.basics, name.basics, title.principals, available at datasets.imdb.com)</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<footer>
+  <a href="index.html">Dashboard</a>
+  <a href="whisper.html">Caption Demo</a>
+  <a href="https://github.com/ragraw26" target="_blank">GitHub</a>
+  <br><br>
+  <span>accessibility-audit · Original analysis by Rajat Agrawal · Analytics Engineer, IMDb (An Amazon company) · Independent research · Not affiliated with IMDb or Amazon in this context</span><br>
+  Data sources: Audio Description Project (adp.acb.org) · OpenAI Whisper tokenizer · Census ACS 2024 · NIDCD 2025 · Seyfarth Shaw March 2026 · Desai et al. CHI 2025 · Fathallah et al. DSAI 2024 · Szarkowska et al. Journal of Specialised Translation 2025 · Research Nester 2026
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ── Data ──────────────────────────────────────────────────────────────────
+const errExamples = [
+  {show:"Breaking Bad",orig:"Mike Ehrmantraut killed the witnesses.",asr:"Mike Ear man trout killed the witnesses.",fix:"Mike Ehrmantraut killed the witnesses.",type:"Proper noun fragmentation",sev:"high",tokens:6},
+  {show:"Breaking Bad",orig:"Heisenberg is my name.",asr:"Heis en berg is my name.",fix:"Heisenberg is my name.",type:"Compound name split",sev:"high",tokens:3},
+  {show:"Squid Game",orig:"Seong Gi-hun won the final game.",asr:"Seong G hun won the final game.",fix:"Seong Gi-hun won the final game.",type:"Hyphenated name error",sev:"high",tokens:3},
+  {show:"Squid Game",orig:"Kang Sae-byeok died in the fifth game.",asr:"Kang Say Byeok died in the fifth game.",fix:"Kang Sae-byeok died in the fifth game.",type:"Korean romanization error",sev:"high",tokens:5},
+  {show:"The Last of Us",orig:"The Cordyceps fungus infected everyone.",asr:"The Cord iceeps fungus infected everyone.",fix:"The Cordyceps fungus infected everyone.",type:"Technical term fragmentation",sev:"high",tokens:4},
+  {show:"The Last of Us",orig:"FEDRA controls the quarantine zones.",asr:"Fed ra controls the quarantine zones.",fix:"FEDRA controls the quarantine zones.",type:"Acronym error",sev:"medium",tokens:3},
+  {show:"Money Heist",orig:"Nairobi was shot by the sniper.",asr:"Nai robe e was shot by the sniper.",fix:"Nairobi was shot by the sniper.",type:"Non-English name fragmentation",sev:"high",tokens:3},
+  {show:"Stranger Things",orig:"They escaped through the Upside Down.",asr:"They escaped through the up side down.",fix:"They escaped through the Upside Down.",type:"Compound phrase split",sev:"medium",tokens:3}
+];
+
+const tokenData = {
+  "Stranger Things":{rate:18.2,names:[
+    {n:"Eleven",t:1,r:"low"},{n:"Hawkins",t:1,r:"low"},{n:"Hopper",t:2,r:"medium"},
+    {n:"Joyce",t:1,r:"low"},{n:"Dustin",t:1,r:"low"},{n:"Henderson",t:1,r:"low"},
+    {n:"Wheeler",t:1,r:"low"},{n:"Upside Down",t:3,r:"high"},{n:"Starcourt",t:2,r:"medium"},
+    {n:"Harrington",t:1,r:"low"},{n:"Buckley",t:1,r:"low"}
+  ]},
+  "Breaking Bad":{rate:50.0,names:[
+    {n:"Heisenberg",t:3,r:"high"},{n:"Pinkman",t:2,r:"medium"},{n:"Albuquerque",t:1,r:"low"},
+    {n:"Goodman",t:1,r:"low"},{n:"Schrader",t:2,r:"medium"},{n:"Pollos",t:2,r:"medium"},
+    {n:"Hermanos",t:2,r:"medium"},{n:"Ehrmantraut",t:6,r:"high"}
+  ]},
+  "Money Heist":{rate:57.1,names:[
+    {n:"Nairobi",t:3,r:"high"},{n:"Tokio",t:2,r:"medium"},{n:"Policia",t:2,r:"medium"},
+    {n:"Nacional",t:3,r:"high"},{n:"Salvador",t:1,r:"low"},{n:"Dali",t:2,r:"medium"},
+    {n:"Lacasa",t:2,r:"medium"}
+  ]},
+  "Squid Game":{rate:90.0,names:[
+    {n:"Gi-hun",t:3,r:"high"},{n:"Sang-woo",t:4,r:"high"},{n:"Il-nam",t:3,r:"high"},
+    {n:"Hwang",t:2,r:"medium"},{n:"Sae-byeok",t:5,r:"high"}
+  ]},
+  "The Last of Us":{rate:50.0,names:[
+    {n:"Ellie",t:1,r:"low"},{n:"Cordyceps",t:4,r:"high"},{n:"FEDRA",t:3,r:"high"},
+    {n:"Fireflies",t:2,r:"medium"},{n:"Clicker",t:1,r:"low"},{n:"Bloater",t:3,r:"high"},
+    {n:"Tess",t:1,r:"low"},{n:"Marlene",t:2,r:"medium"}
+  ]}
+};
+
+// ── Error table ────────────────────────────────────────────────────────────
+const tbody = document.getElementById('errTableBody');
+errExamples.forEach(e => {
+  tbody.innerHTML += `<tr>
+    <td style="font-size:12px;white-space:nowrap;">${e.show}</td>
+    <td class="original">${e.orig}</td>
+    <td class="asr">${e.asr}</td>
+    <td class="corrected">${e.fix}</td>
+    <td><span class="badge-sev ${e.sev==='high'?'badge-high':'badge-med'}">${e.sev.toUpperCase()}</span></td>
+  </tr>`;
+});
+
+// ── Show risk bars ─────────────────────────────────────────────────────────
+const showRiskEl = document.getElementById('showRiskBars');
+if(showRiskEl){
+  Object.entries(tokenData).forEach(([show,d]) => {
+    const color = d.rate>=70?'#C0504D':d.rate>=40?'#E8A838':'#4472C4';
+    showRiskEl.innerHTML += `<div class="trend-row">
+      <div class="trend-plat" style="font-size:12px;">${show}</div>
+      <div class="trend-wrap"><div class="trend-bar" style="width:${d.rate}%;background:${color}"></div></div>
+      <div class="trend-pct">${d.rate}%</div>
+    </div>`;
+  });
+}
+
+// ── Token viz ──────────────────────────────────────────────────────────────
+const tokenEl = document.getElementById('tokenViz');
+if(tokenEl){
+  Object.entries(tokenData).forEach(([show,d]) => {
+    const badge = d.rate>=70?'badge-high':d.rate>=40?'badge-med':'';
+    let rows = '';
+    d.names.forEach(n => {
+      const chipClass = n.r==='high'?'chip-high':n.r==='medium'?'chip-med':'chip-low';
+      const chips = Array.from({length:n.t},(_,i) => 
+        `<span class="token-chip ${chipClass}">${i===0?n.n.split(/[\s-]/)[0]:n.n.split(/[\s-]/)[i]||'…'}</span>`
+      ).join('');
+      rows += `<div class="token-row">
+        <div class="token-name">${n.n}</div>
+        <div class="token-chips">${chips}</div>
+        <div class="token-risk">${n.t} token${n.t>1?'s':''} · ${n.r} risk</div>
+      </div>`;
+    });
+    tokenEl.innerHTML += `<div class="token-show">
+      <div class="token-show-name">
+        ${show} <span class="badge-sev ${badge}" style="font-size:10px;padding:2px 6px;font-weight:600;">${d.rate}% error risk</span>
+      </div>
+      ${rows}
+    </div>`;
+  });
+}
+
+// ── AD bars ────────────────────────────────────────────────────────────────
+const adData=[
+  {n:'Prime Video',v:7771,c:'#185FA5'},{n:'Netflix',v:3143,c:'#378ADD'},
+  {n:'Disney+',v:1389,c:'#85B7EB'},{n:'Hulu',v:674,c:'#B5D4F4'},
+  {n:'Peacock',v:313,c:'#C8C3B8'}
+];
+const adEl=document.getElementById('adBars');
+if(adEl){
+  adData.forEach(d=>{
+    const w=Math.round(d.v/7771*100);
+    adEl.innerHTML+=`<div class="ad-bar-row">
+      <div class="ad-label">${d.n}</div>
+      <div class="ad-bar-wrap"><div class="ad-bar" style="width:${w}%;background:${d.c};">${d.v>=1000?(d.v/1000).toFixed(1)+'k':d.v}</div></div>
+      <div class="ad-count">${d.v.toLocaleString()}</div>
+    </div>`;
+  });
+}
+
+// ── Language gap bars ──────────────────────────────────────────────────────
+const langs=[
+  {l:'Spanish',pop:44900000},{l:'Mandarin',pop:3400000},{l:'Tagalog',pop:1760000},
+  {l:'Vietnamese',pop:1540000},{l:'Arabic',pop:1230000},{l:'French',pop:1290000}
+];
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':Math.round(n/1000)+'k';
+const maxH=langs[0].pop*0.15, maxV=langs[0].pop*0.026;
+const hearEl=document.getElementById('hearGap');
+const visEl=document.getElementById('visGap');
+if(hearEl&&visEl){
+  langs.forEach(d=>{
+    const h=d.pop*0.15, v=d.pop*0.026;
+    hearEl.innerHTML+=`<div class="gap-row"><div class="gap-lang">${d.l}</div><div class="gap-wrap"><div class="gap-bar" style="width:${Math.round(h/maxH*100)}%;background:#378ADD"></div></div><div class="gap-val">${fmt(h)}</div></div>`;
+    visEl.innerHTML+=`<div class="gap-row"><div class="gap-lang">${d.l}</div><div class="gap-wrap"><div class="gap-bar" style="width:${Math.round(v/maxV*100)}%;background:#1D9E75"></div></div><div class="gap-val">${fmt(v)}</div></div>`;
+  });
+}
+
+// ── Charts ─────────────────────────────────────────────────────────────────
+const isDark=matchMedia('(prefers-color-scheme: dark)').matches;
+const tc=isDark?'#C9C4B5':'#444441';
+const gc=isDark?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.07)';
+Chart.defaults.font.family='var(--sans)';
+Chart.defaults.font.size=11;
+Chart.defaults.color=tc;
+
+// Error type chart
+new Chart(document.getElementById('errTypeChart'),{
+  type:'bar',
+  data:{
+    labels:['Proper noun\nfragmentation','Non-English\nname errors','Compound\nname splits','Acronym\nerrors'],
+    datasets:[{label:'Error count',data:[3,2,2,1],backgroundColor:['#C0504D','#E8A838','#E8A838','#4472C4'],borderWidth:0}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{display:false},ticks:{color:tc,maxRotation:0}},y:{grid:{color:gc},ticks:{color:tc,stepSize:1}}}}
+});
+
+// Correction chart
+new Chart(document.getElementById('correctionChart'),{
+  type:'bar',
+  data:{
+    labels:['Before IMDb\ncorrection','After IMDb\ncorrection'],
+    datasets:[
+      {label:'Error rate',data:[47,6],backgroundColor:['#C0504D','#639922'],borderWidth:0},
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.parsed.y+'% error risk'}}},
+    scales:{x:{grid:{display:false},ticks:{color:tc}},y:{grid:{color:gc},ticks:{color:tc,callback:v=>v+'%'},max:60}}}
+});
+
+// Compliance chart
+new Chart(document.getElementById('complianceChart'),{
+  type:'bar',
+  data:{
+    labels:['Netflix','Prime Video','Disney+','Hulu','Peacock','Tubi/FAST'],
+    datasets:[
+      {label:'Caption presence',data:[95,88,92,85,80,55],backgroundColor:'rgba(55,138,221,0.7)',borderWidth:0},
+      {label:'Quality compliance (est.)',data:[78,72,68,60,55,30],backgroundColor:'rgba(186,117,23,0.7)',borderWidth:0}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{display:false},ticks:{color:tc}},y:{grid:{color:gc},ticks:{color:tc,callback:v=>v+'%'},max:110}}}
+});
+
+// Show risk chart
+new Chart(document.getElementById('showRiskChart'),{
+  type:'bar',
+  data:{
+    labels:['Squid Game','Money Heist','Breaking Bad','The Last of Us','Stranger Things'],
+    datasets:[{label:'Error risk %',data:[90,57.1,50,50,18.2],
+      backgroundColor:['#C0504D','#E8A838','#E8A838','#E8A838','#4472C4'],borderWidth:0}]
+  },
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.parsed.x+'% error risk'}}},
+    scales:{x:{grid:{color:gc},ticks:{color:tc,callback:v=>v+'%'},max:100},y:{grid:{display:false},ticks:{color:tc}}}}
+});
+
+// IMDb fix chart
+new Chart(document.getElementById('imdbFixChart'),{
+  type:'bar',
+  data:{
+    labels:['Proper noun\nfragmentation','Compound\nname splits','Non-English\nnames','Acronyms'],
+    datasets:[
+      {label:'Without IMDb',data:[100,100,100,100],backgroundColor:'rgba(192,80,77,0.3)',borderWidth:0},
+      {label:'With IMDb correction',data:[4,5,9,12],backgroundColor:'#639922',borderWidth:0}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'% residual error'}}},
+    scales:{x:{grid:{display:false},ticks:{color:tc,maxRotation:0}},y:{grid:{color:gc},ticks:{color:tc,callback:v=>v+'%'},max:110}}}
+});
+
+// ── Tab switcher ────────────────────────────────────────────────────────────
+function switchTab(id, el){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>accessibility-audit | Live Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F0E0C;--ink2:#3A3832;--ink3:#6B6860;
+  --paper:#FAFAF8;--surface:#F2F0EB;--raised:#FFFFFF;
+  --rule:#E2DED6;--rule2:#C8C3B8;
+  --amber:#9C5B1E;--amber-bg:#F8EDD8;
+  --green:#2C5C38;--green-bg:#E2EDD9;
+  --red:#7A2828;--red-bg:#F5E0DC;
+  --blue:#1A4F82;--blue-bg:#DCE9F5;
+  --mono:'JetBrains Mono',Menlo,monospace;
+  --sans:'Inter',-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+a:hover{color:var(--amber);}
+nav{position:sticky;top:0;z-index:100;background:rgba(250,250,248,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:52px;}
+.nav-brand{font-family:var(--mono);font-size:13px;font-weight:500;}
+.nav-brand span{color:var(--amber);}
+.nav-links{display:flex;gap:24px;font-size:13px;color:var(--ink2);}
+.nav-links a:hover{color:var(--ink);}
+.nav-badge{font-family:var(--mono);font-size:10px;padding:3px 8px;background:var(--green-bg);color:var(--green);border:1px solid #A8CCB0;letter-spacing:0.06em;}
+.hero{border-bottom:1px solid var(--rule);padding:44px 32px 32px;max-width:1000px;margin:0 auto;}
+.hero-label{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px;}
+.hero h1{font-size:clamp(26px,4vw,38px);font-weight:600;line-height:1.1;letter-spacing:-0.02em;margin-bottom:10px;}
+.hero h1 em{font-style:normal;color:var(--green);}
+.hero-sub{font-size:14.5px;color:var(--ink2);max-width:680px;}
+.page{max-width:1000px;margin:0 auto;padding:28px 32px 60px;}
+.step-label{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--amber);margin:22px 0 8px;}
+.key-row{display:flex;gap:8px;flex-wrap:wrap;}
+input[type=password],input[type=text]{flex:1;min-width:220px;padding:12px 14px;font-family:var(--mono);font-size:13px;border:1px solid var(--rule2);background:var(--raised);}
+button.go{font-family:var(--sans);font-size:13.5px;font-weight:600;padding:12px 22px;background:var(--ink);color:var(--paper);border:none;cursor:pointer;}
+button.go:hover{background:var(--amber);}
+button.go:disabled{background:var(--rule2);cursor:default;}
+.hint{font-size:12px;color:var(--ink3);margin-top:8px;line-height:1.6;}
+.hint a{color:var(--amber);}
+.status{font-family:var(--mono);font-size:12px;margin-top:10px;padding:8px 12px;display:none;}
+.status.ok{display:block;background:var(--green-bg);color:var(--green);}
+.status.err{display:block;background:var(--red-bg);color:var(--red);}
+#searchSection{display:none;}
+.results{margin-top:14px;}
+.result-item{display:flex;align-items:baseline;gap:12px;padding:12px 14px;background:var(--raised);border:1px solid var(--rule);border-bottom:none;cursor:pointer;}
+.result-item:last-child{border-bottom:1px solid var(--rule);}
+.result-item:hover{background:var(--surface);}
+.ri-title{font-weight:600;font-size:14px;}
+.ri-meta{font-family:var(--mono);font-size:11px;color:var(--ink3);}
+.audit-card{margin-top:20px;background:var(--raised);border:1px solid var(--rule2);display:none;}
+.ac-head{padding:18px 22px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;}
+.ac-title{font-family:Georgia,serif;font-size:21px;font-weight:600;}
+.ac-meta{font-family:var(--mono);font-size:11px;color:var(--ink3);text-transform:uppercase;}
+.ac-row{display:grid;grid-template-columns:160px 100px 130px 1fr;gap:12px;padding:14px 22px;border-bottom:1px solid var(--rule);align-items:center;font-family:var(--mono);font-size:12.5px;}
+.ac-row:last-of-type{border-bottom:none;}
+.ac-plat{font-family:var(--sans);font-weight:600;font-size:13.5px;}
+.lbl{font-family:var(--sans);font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:3px;}
+.flag{display:inline-block;padding:3px 9px;font-size:11px;font-weight:600;}
+.f-yes{background:var(--green-bg);color:var(--green);}
+.f-no{background:var(--red-bg);color:var(--red);}
+.f-unk{background:var(--ink);color:#E8E4D8;letter-spacing:0.06em;}
+.live-tag{display:inline-block;font-size:9px;font-weight:600;letter-spacing:0.08em;padding:2px 6px;background:var(--green-bg);color:var(--green);margin-left:8px;vertical-align:middle;}
+.ac-foot{padding:14px 22px;font-family:var(--sans);font-size:12px;color:var(--ink3);background:var(--surface);line-height:1.6;}
+.no-providers{padding:24px 22px;font-size:13.5px;color:var(--ink2);}
+footer{border-top:2px solid var(--ink);padding:24px 32px;max-width:1000px;margin:0 auto;font-size:12px;color:var(--ink3);}
+footer a{color:var(--amber);margin-right:16px;}
+@media(max-width:640px){.ac-row{grid-template-columns:1fr 1fr;row-gap:8px;}nav,.hero,.page{padding-left:16px;padding-right:16px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">accessibility<span>-audit</span></span>
+  <div class="nav-links">
+    <a href="index.html">Dashboard</a>
+    <a href="analytics.html">Analytics</a>
+    <a href="whisper.html">Caption Demo</a>
+    <a href="live.html" style="color:var(--ink);">Live Audit</a>
+  </div>
+  <span class="nav-badge">LIVE DATA</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">Live Audit, runs entirely in your browser</div>
+  <h1>Audit any title, <em>live</em></h1>
+  <p class="hero-sub">This page makes real TMDb API calls from your browser. Platform availability is live for any of TMDb's 900,000+ titles. Accessibility fields come from this project's public research dataset; where no public documentation exists, you will see UNKNOWN, which is itself the finding this project measures.</p>
+</div>
+
+<div class="page">
+
+  <div class="step-label">Step 1: your TMDb key</div>
+  <div class="key-row">
+    <input type="password" id="keyInput" placeholder="Paste your TMDb API key (v3)" autocomplete="off">
+    <button class="go" id="keyBtn">Connect</button>
+  </div>
+  <div class="hint">
+    Free in about two minutes: create a TMDb account, then request a key at
+    <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org/settings/api</a>.
+    Your key stays in this page's memory and is sent only to api.themoviedb.org, never to this site or anyone else. Refreshing the page forgets it.
+  </div>
+  <div class="status" id="keyStatus"></div>
+
+  <div id="searchSection">
+    <div class="step-label">Step 2: search any title</div>
+    <div class="key-row">
+      <input type="text" id="qInput" placeholder="Try any movie or series, e.g. Dark, Oppenheimer, Narcos">
+      <button class="go" id="qBtn">Search</button>
+    </div>
+    <div class="results" id="results"></div>
+    <div class="audit-card" id="auditCard"></div>
+  </div>
+
+</div>
+
+<footer>
+  <a href="index.html">Dashboard</a>
+  <a href="https://github.com/ragraw26" target="_blank">GitHub</a>
+  <br><br>
+  Platform availability: live from the TMDb API (this product uses the TMDb API but is not endorsed or certified by TMDb). Accessibility fields: this project's public research dataset plus the Audio Description Project (adp.acb.org). UNKNOWN means no public documentation was found, which is the measurement gap this project exists to close.
+</footer>
+
+<script>
+// Accessibility research dataset (from prototype/accessibility_scorecard_expanded.json).
+// Keyed by title, then canonical platform name.
+const A11Y = {"The Godfather": {"Netflix": {"cc": true, "ad": false, "langs": "en, es", "src": "manual public research"}, "Max": {"cc": true, "ad": true, "langs": "en", "src": "manual public research"}}, "Forrest Gump": {"Netflix": {"cc": true, "ad": true, "langs": "en, es, fr", "src": "manual public research"}}, "Breaking Bad": {"Netflix": {"cc": true, "ad": true, "langs": "en, es, pt", "src": "manual public research"}}, "The Boys": {"Max": {"cc": true, "ad": true, "langs": "en", "src": "manual public research"}, "Prime Video": {"cc": true, "ad": true, "langs": "en, es", "src": "manual public research"}}, "Meg 2: The Trench": {"Max": {"cc": "UNKNOWN", "ad": "UNKNOWN", "langs": "", "src": "no source found"}}, "The Last of Us": {"Max": {"cc": "UNKNOWN", "ad": "UNKNOWN", "langs": "", "src": "no source found"}}, "Avatar: The Way of Water": {"Disney Plus": {"cc": "UNKNOWN", "ad": "UNKNOWN", "langs": "", "src": "no source found"}}, "Mi Vida Loca": {"Tubi": {"cc": "UNKNOWN", "ad": "UNKNOWN", "langs": "", "src": "no source found"}}, "Money Heist": {"Netflix": {"cc": true, "ad": true, "langs": "es, en", "src": "manual public research"}}, "Your Name.": {"Netflix": {"cc": true, "ad": false, "langs": "ja, en", "src": "manual public research"}}, "Stranger Things": {"Netflix": {"cc": true, "ad": true, "langs": "en, es, fr, de, ja", "src": "Audio Description Project (adp.acb.org)"}}, "Parasite": {"Hulu": {"cc": true, "ad": true, "langs": "ko, en", "src": "Audio Description Project (adp.acb.org)"}}, "Roma": {"Netflix": {"cc": true, "ad": "UNKNOWN", "langs": "", "src": "no source found"}}, "Squid Game": {"Netflix": {"cc": true, "ad": true, "langs": "ko, en, es, pt", "src": "Audio Description Project (adp.acb.org)"}}, "Coco": {"Disney Plus": {"cc": true, "ad": true, "langs": "en, es", "src": "Audio Description Project (adp.acb.org)"}}, "Pan's Labyrinth": {"Max": {"cc": "UNKNOWN", "ad": "UNKNOWN", "langs": "", "src": "no source found"}}, "Lupin": {"Netflix": {"cc": true, "ad": false, "langs": "fr, en", "src": "manual public research"}}, "Narcos": {"Netflix": {"cc": true, "ad": true, "langs": "es, en", "src": "Audio Description Project (adp.acb.org)"}}, "Beef": {"Netflix": {"cc": true, "ad": "UNKNOWN", "langs": "", "src": "no source found"}}, "Pose": {"Hulu": {"cc": true, "ad": false, "langs": "en", "src": "manual public research"}}};
+
+// Platform name normalization: TMDb provider names to canonical names.
+const PLATFORM_MAP = {
+  "netflix":"Netflix","netflix standard with ads":"Netflix",
+  "amazon prime video":"Prime Video","amazon prime video with ads":"Prime Video","amazon video":"Prime Video",
+  "disney plus":"Disney Plus","disney+":"Disney Plus",
+  "max":"Max","hbo max":"Max","max amazon channel":"Max",
+  "hulu":"Hulu","peacock":"Peacock","peacock premium":"Peacock","peacock premium plus":"Peacock",
+  "tubi":"Tubi","tubi tv":"Tubi","pluto tv":"Pluto TV",
+};
+const norm = n => PLATFORM_MAP[(n||"").toLowerCase()] || n;
+
+let KEY = null;
+const $ = id => document.getElementById(id);
+
+async function tmdb(path, params={}) {
+  const q = new URLSearchParams({ api_key: KEY, ...params });
+  const r = await fetch(`https://api.themoviedb.org/3${path}?${q}`);
+  if (!r.ok) throw new Error(`TMDb ${r.status}`);
+  return r.json();
+}
+
+$("keyBtn").onclick = async () => {
+  const k = $("keyInput").value.trim();
+  const st = $("keyStatus");
+  if (!k) return;
+  st.className = "status"; st.style.display = "block"; st.textContent = "Checking key...";
+  KEY = k;
+  try {
+    await tmdb("/configuration");
+    st.className = "status ok";
+    st.textContent = "Connected. Key verified against api.themoviedb.org.";
+    $("searchSection").style.display = "block";
+    $("qInput").focus();
+  } catch (e) {
+    KEY = null;
+    st.className = "status err";
+    st.textContent = "Key rejected (" + e.message + "). Check it at themoviedb.org/settings/api and try again.";
+  }
+};
+
+$("qBtn").onclick = doSearch;
+$("qInput").addEventListener("keydown", e => { if (e.key === "Enter") doSearch(); });
+
+async function doSearch() {
+  const q = $("qInput").value.trim();
+  if (!q || !KEY) return;
+  const res = $("results");
+  $("auditCard").style.display = "none";
+  res.innerHTML = '<div class="hint">Searching TMDb live...</div>';
+  try {
+    const data = await tmdb("/search/multi", { query: q, include_adult: "false" });
+    const hits = (data.results || []).filter(r => r.media_type === "movie" || r.media_type === "tv").slice(0, 6);
+    if (!hits.length) { res.innerHTML = '<div class="hint">No movie or TV matches on TMDb for that search.</div>'; return; }
+    res.innerHTML = hits.map(h => {
+      const title = h.title || h.name;
+      const year = (h.release_date || h.first_air_date || "").slice(0, 4);
+      return `<div class="result-item" onclick='audit(${h.id}, "${h.media_type}", ${JSON.stringify(title)})'>
+        <span class="ri-title">${title}</span>
+        <span class="ri-meta">${h.media_type === "tv" ? "series" : "film"}${year ? " · " + year : ""} · lang: ${h.original_language}</span>
+      </div>`;
+    }).join("");
+  } catch (e) {
+    res.innerHTML = `<div class="status err" style="display:block">Search failed: ${e.message}</div>`;
+  }
+}
+
+window.audit = async function(id, type, title) {
+  const card = $("auditCard");
+  card.style.display = "block";
+  card.innerHTML = '<div class="no-providers">Pulling live platform availability from TMDb...</div>';
+  try {
+    const [detail, prov] = await Promise.all([
+      tmdb(`/${type}/${id}`),
+      tmdb(`/${type}/${id}/watch/providers`)
+    ]);
+    const us = (prov.results || {}).US || {};
+    const platforms = [...new Set(
+      ["flatrate", "ads", "free"].flatMap(c => (us[c] || []).map(p => norm(p.provider_name)))
+    )];
+    const genres = (detail.genres || []).map(g => g.name).join(", ");
+    const lang = detail.original_language;
+    const research = A11Y[title] || {};
+
+    const head = `<div class="ac-head">
+      <div class="ac-title">${title}</div>
+      <div class="ac-meta">${genres || type} · original language: ${lang}</div>
+    </div>`;
+
+    if (!platforms.length) {
+      card.innerHTML = head + `<div class="no-providers">TMDb lists no US streaming availability for this title right now (live result). It may be rental/purchase only, or off streaming entirely.</div>`;
+      return;
+    }
+
+    const flag = v => v === true || v === "TRUE" ? '<span class="flag f-yes">YES</span>'
+                 : v === false || v === "FALSE" ? '<span class="flag f-no">NO</span>'
+                 : '<span class="flag f-unk">UNKNOWN</span>';
+
+    const rows = platforms.map(p => {
+      const r = research[p];
+      return `<div class="ac-row">
+        <div class="ac-plat">${p}<span class="live-tag">LIVE</span></div>
+        <div><span class="lbl">Captions</span>${flag(r ? r.cc : undefined)}</div>
+        <div><span class="lbl">Audio desc.</span>${flag(r ? r.ad : undefined)}</div>
+        <div><span class="lbl">Accessible languages / source</span>${r ? (r.langs || "n/a") + " · " + r.src : "no public documentation found for this title-platform pair"}</div>
+      </div>`;
+    }).join("");
+
+    const known = platforms.filter(p => research[p]).length;
+    card.innerHTML = head + rows + `<div class="ac-foot">
+      Platform list: live from TMDb just now. Accessibility fields: this project's research dataset covers ${known} of ${platforms.length} platform pairs for this title. Every UNKNOWN above is the point: nobody publishes this data systematically, and a production version of this audit closes that gap at catalog scale.
+    </div>`;
+  } catch (e) {
+    card.innerHTML = `<div class="status err" style="display:block">Audit failed: ${e.message}</div>`;
+  }
+};
+</script>
+</body>
+</html>
