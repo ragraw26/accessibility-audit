@@ -70,6 +70,15 @@ button.go:disabled{background:var(--rule2);cursor:default;}
 footer{border-top:2px solid var(--ink);padding:24px 32px;max-width:1000px;margin:0 auto;font-size:12px;color:var(--ink3);}
 footer a{color:var(--amber);margin-right:16px;}
 @media(max-width:640px){.ac-row{grid-template-columns:1fr 1fr;row-gap:8px;}nav,.hero,.page{padding-left:16px;padding-right:16px;}}
+
+/* Phone layout: nav links get their own scrollable row so nothing runs off-screen */
+@media(max-width:820px){
+  nav{flex-wrap:wrap;height:auto;padding:10px 16px 0;row-gap:6px;}
+  .nav-badge{display:none;}
+  .nav-links{order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:18px;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links a{flex:none;}
+}
 </style>
 </head>
 <body>

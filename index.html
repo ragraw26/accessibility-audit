@@ -181,6 +181,15 @@ footer{
   nav{padding:0 16px;}
   .hero,.page{padding-left:16px;padding-right:16px;}
 }
+
+/* Phone layout: nav links get their own scrollable row so nothing runs off-screen */
+@media(max-width:820px){
+  nav{flex-wrap:wrap;height:auto;padding:10px 16px 0;row-gap:6px;}
+  .nav-badge{display:none;}
+  .nav-links{order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:18px;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links a{flex:none;}
+}
 </style>
 </head>
 <body>
@@ -192,6 +201,8 @@ footer{
     <a href="#gap">The Gap</a>
     <a href="#pipeline">Pipeline</a>
     <a href="#market">Market</a>
+    <a href="analytics.html">Analytics</a>
+    <a href="whisper.html">Caption Demo</a>
     <a href="report.html">Full Report</a>
     <a href="live.html">Live Audit</a>
     <a href="https://github.com/ragraw26/accessibility-audit" target="_blank" rel="noopener">↗ GitHub</a>

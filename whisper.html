@@ -107,6 +107,15 @@ footer a{color:var(--amber);margin-right:16px;}
   .method-grid{grid-template-columns:1fr;}
   nav,.hero,.page{padding-left:16px;padding-right:16px;}
 }
+
+/* Phone layout: nav links get their own scrollable row so nothing runs off-screen */
+@media(max-width:820px){
+  nav{flex-wrap:wrap;height:auto;padding:10px 16px 0;row-gap:6px;}
+  .nav-badge{display:none;}
+  .nav-links{order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:18px;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links a{flex:none;}
+}
 </style>
 </head>
 <body>
@@ -382,7 +391,7 @@ async function runAudit(show){
     await log(`      ✓ Corrected: ${e}`, 'ok', 200);
   }
   
-  await log(`      IMDb entity correction rate: ~94%`, 'ok', 200);
+  await log(`      Estimated IMDb entity correction rate: ~94%`, 'ok', 200);
   await log(`Done. Audit complete for "${show}".`, 'ok', 250);
 
   // Show comparison
