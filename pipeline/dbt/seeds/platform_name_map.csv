@@ -1,0 +1,15 @@
+raw_name,canonical_name,platform_type
+Netflix,Netflix,svod
+Amazon Prime Video,Prime Video,svod
+Prime Video,Prime Video,svod
+Amazon Video,Prime Video,svod
+Disney Plus,Disney+,svod
+Disney+,Disney+,svod
+Max,Max,svod
+HBO Max,Max,svod
+Hulu,Hulu,svod
+Peacock,Peacock,svod
+Peacock Premium,Peacock,svod
+Tubi,Tubi,fast
+Tubi TV,Tubi,fast
+Pluto TV,Pluto TV,fast
