@@ -1,0 +1,14 @@
+name: accessibility_audit
+version: '0.1.0'
+profile: accessibility_audit
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+
+models:
+  accessibility_audit:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
