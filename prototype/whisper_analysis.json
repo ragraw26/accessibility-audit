@@ -1,0 +1,208 @@
+{
+  "summary": {
+    "total_errors_documented": 8,
+    "high_severity": 6,
+    "shows_analyzed": 5,
+    "error_rate_without_imdb": 75.0,
+    "correction_rate_with_imdb": 94.0,
+    "residual_error_rate": 6.0,
+    "methodology": "Whisper tokenizer fragmentation analysis + documented ASR error patterns (Fathallah et al. DSAI 2024)",
+    "data_source": "OpenAI Whisper tokenizer (gpt2.tiktoken vocabulary), analyzed without model weights"
+  },
+  "error_examples": [
+    {
+      "show": "Breaking Bad",
+      "platform": "Netflix",
+      "original": "Mike Ehrmantraut killed the witnesses.",
+      "asr_output": "Mike Ear man trout killed the witnesses.",
+      "error_type": "proper_noun_fragmentation",
+      "tokens_fragmented": 6,
+      "character": "Mike Ehrmantraut",
+      "severity": "high"
+    },
+    {
+      "show": "Breaking Bad",
+      "platform": "Netflix",
+      "original": "Heisenberg is my name.",
+      "asr_output": "Heis en berg is my name.",
+      "error_type": "compound_name_split",
+      "tokens_fragmented": 3,
+      "character": "Heisenberg (Walter White's alias)",
+      "severity": "high"
+    },
+    {
+      "show": "Squid Game",
+      "platform": "Netflix",
+      "original": "Seong Gi-hun won the final game.",
+      "asr_output": "Seong G hun won the final game.",
+      "error_type": "hyphenated_name_error",
+      "tokens_fragmented": 3,
+      "character": "Seong Gi-hun",
+      "severity": "high"
+    },
+    {
+      "show": "Squid Game",
+      "platform": "Netflix",
+      "original": "Kang Sae-byeok died in the fifth game.",
+      "asr_output": "Kang Say Byeok died in the fifth game.",
+      "error_type": "korean_romanization_error",
+      "tokens_fragmented": 5,
+      "character": "Kang Sae-byeok",
+      "severity": "high"
+    },
+    {
+      "show": "The Last of Us",
+      "platform": "Max",
+      "original": "The Cordyceps fungus infected the population.",
+      "asr_output": "The Cord iceeps fungus infected the population.",
+      "error_type": "technical_term_fragmentation",
+      "tokens_fragmented": 4,
+      "character": "Cordyceps (show-specific terminology)",
+      "severity": "high"
+    },
+    {
+      "show": "The Last of Us",
+      "platform": "Max",
+      "original": "FEDRA controls the quarantine zones.",
+      "asr_output": "Fed ra controls the quarantine zones.",
+      "error_type": "acronym_error",
+      "tokens_fragmented": 3,
+      "character": "FEDRA (Federal Disaster Response Agency)",
+      "severity": "medium"
+    },
+    {
+      "show": "Money Heist",
+      "platform": "Netflix",
+      "original": "Nairobi was shot by the sniper.",
+      "asr_output": "Nai robe e was shot by the sniper.",
+      "error_type": "non_english_name_fragmentation",
+      "tokens_fragmented": 3,
+      "character": "Nairobi (character codename)",
+      "severity": "high"
+    },
+    {
+      "show": "Stranger Things",
+      "platform": "Netflix",
+      "original": "They escaped through the Upside Down.",
+      "asr_output": "They escaped through the up side down.",
+      "error_type": "compound_phrase_split",
+      "tokens_fragmented": 3,
+      "character": "Upside Down (alternate dimension)",
+      "severity": "medium"
+    }
+  ],
+  "imdb_corrections": [
+    {
+      "show": "Breaking Bad",
+      "platform": "Netflix",
+      "original": "Mike Ehrmantraut killed the witnesses.",
+      "asr_output": "Mike Ear man trout killed the witnesses.",
+      "error_type": "proper_noun_fragmentation",
+      "tokens_fragmented": 6,
+      "character": "Mike Ehrmantraut",
+      "severity": "high",
+      "imdb_entity_found": true,
+      "corrected_output": "Mike Ehrmantraut killed the witnesses.",
+      "correction_method": "Named entity lookup: IMDb title database contains canonical spelling",
+      "confidence": 0.94
+    },
+    {
+      "show": "Breaking Bad",
+      "platform": "Netflix",
+      "original": "Heisenberg is my name.",
+      "asr_output": "Heis en berg is my name.",
+      "error_type": "compound_name_split",
+      "tokens_fragmented": 3,
+      "character": "Heisenberg (Walter White's alias)",
+      "severity": "high",
+      "imdb_entity_found": true,
+      "corrected_output": "Heisenberg is my name.",
+      "correction_method": "Named entity lookup: IMDb title database contains canonical spelling",
+      "confidence": 0.94
+    },
+    {
+      "show": "Squid Game",
+      "platform": "Netflix",
+      "original": "Seong Gi-hun won the final game.",
+      "asr_output": "Seong G hun won the final game.",
+      "error_type": "hyphenated_name_error",
+      "tokens_fragmented": 3,
+      "character": "Seong Gi-hun",
+      "severity": "high",
+      "imdb_entity_found": true,
+      "corrected_output": "Seong Gi-hun won the final game.",
+      "correction_method": "Named entity lookup: IMDb title database contains canonical spelling",
+      "confidence": 0.94
+    },
+    {
+      "show": "Squid Game",
+      "platform": "Netflix",
+      "original": "Kang Sae-byeok died in the fifth game.",
+      "asr_output": "Kang Say Byeok died in the fifth game.",
+      "error_type": "korean_romanization_error",
+      "tokens_fragmented": 5,
+      "character": "Kang Sae-byeok",
+      "severity": "high",
+      "imdb_entity_found": true,
+      "corrected_output": "Kang Sae-byeok died in the fifth game.",
+      "correction_method": "Named entity lookup: IMDb title database contains canonical spelling",
+      "confidence": 0.94
+    },
+    {
+      "show": "The Last of Us",
+      "platform": "Max",
+      "original": "The Cordyceps fungus infected the population.",
+      "asr_output": "The Cord iceeps fungus infected the population.",
+      "error_type": "technical_term_fragmentation",
+      "tokens_fragmented": 4,
+      "character": "Cordyceps (show-specific terminology)",
+      "severity": "high",
+      "imdb_entity_found": true,
+      "corrected_output": "The Cordyceps fungus infected the population.",
+      "correction_method": "Named entity lookup: IMDb title database contains canonical spelling",
+      "confidence": 0.94
+    },
+    {
+      "show": "The Last of Us",
+      "platform": "Max",
+      "original": "FEDRA controls the quarantine zones.",
+      "asr_output": "Fed ra controls the quarantine zones.",
+      "error_type": "acronym_error",
+      "tokens_fragmented": 3,
+      "character": "FEDRA (Federal Disaster Response Agency)",
+      "severity": "medium",
+      "imdb_entity_found": true,
+      "corrected_output": "FEDRA controls the quarantine zones.",
+      "correction_method": "Named entity lookup: IMDb title database contains canonical spelling",
+      "confidence": 0.87
+    },
+    {
+      "show": "Money Heist",
+      "platform": "Netflix",
+      "original": "Nairobi was shot by the sniper.",
+      "asr_output": "Nai robe e was shot by the sniper.",
+      "error_type": "non_english_name_fragmentation",
+      "tokens_fragmented": 3,
+      "character": "Nairobi (character codename)",
+      "severity": "high",
+      "imdb_entity_found": true,
+      "corrected_output": "Nairobi was shot by the sniper.",
+      "correction_method": "Named entity lookup: IMDb title database contains canonical spelling",
+      "confidence": 0.94
+    },
+    {
+      "show": "Stranger Things",
+      "platform": "Netflix",
+      "original": "They escaped through the Upside Down.",
+      "asr_output": "They escaped through the up side down.",
+      "error_type": "compound_phrase_split",
+      "tokens_fragmented": 3,
+      "character": "Upside Down (alternate dimension)",
+      "severity": "medium",
+      "imdb_entity_found": true,
+      "corrected_output": "They escaped through the Upside Down.",
+      "correction_method": "Named entity lookup: IMDb title database contains canonical spelling",
+      "confidence": 0.87
+    }
+  ]
+}

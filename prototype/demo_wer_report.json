@@ -1,0 +1,55 @@
+{
+  "before": {
+    "reference_words": 24,
+    "hypothesis_words": 30,
+    "wer": 0.4167,
+    "substitutions": 4,
+    "deletions": 0,
+    "insertions": 6,
+    "entity_analysis": {
+      "entity_occurrences": 5,
+      "entity_errors": 4,
+      "entity_error_rate": 0.8,
+      "errors": [
+        {
+          "entity": "ehrmantraut",
+          "ref_position": 1,
+          "correct": false,
+          "hypothesis_rendering": "trout"
+        },
+        {
+          "entity": "jesse pinkman",
+          "ref_position": 3,
+          "correct": false,
+          "hypothesis_rendering": "jesse man"
+        },
+        {
+          "entity": "heisenberg",
+          "ref_position": 6,
+          "correct": false,
+          "hypothesis_rendering": "berg"
+        },
+        {
+          "entity": "sae-byeok",
+          "ref_position": 14,
+          "correct": false,
+          "hypothesis_rendering": "byeok"
+        }
+      ]
+    }
+  },
+  "after": {
+    "reference_words": 24,
+    "hypothesis_words": 24,
+    "wer": 0.0,
+    "substitutions": 0,
+    "deletions": 0,
+    "insertions": 0,
+    "entity_analysis": {
+      "entity_occurrences": 5,
+      "entity_errors": 0,
+      "entity_error_rate": 0.0,
+      "errors": []
+    }
+  }
+}

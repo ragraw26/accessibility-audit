@@ -1,0 +1,247 @@
+{
+  "Stranger Things": {
+    "platform": "Netflix",
+    "lang": "en",
+    "names": [
+      {
+        "name": "Eleven",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Hawkins",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Hopper",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Joyce",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Dustin",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Henderson",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Wheeler",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Upside Down",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Starcourt",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Harrington",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Buckley",
+        "tokens": 1,
+        "risk": "low"
+      }
+    ],
+    "high_risk_count": 1,
+    "medium_risk_count": 2,
+    "total_names": 11,
+    "error_rate_pct": 18.2
+  },
+  "Breaking Bad": {
+    "platform": "Netflix",
+    "lang": "en",
+    "names": [
+      {
+        "name": "Heisenberg",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Pinkman",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Albuquerque",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Goodman",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Schrader",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Pollos",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Hermanos",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Ehrmantraut",
+        "tokens": 6,
+        "risk": "high"
+      }
+    ],
+    "high_risk_count": 2,
+    "medium_risk_count": 4,
+    "total_names": 8,
+    "error_rate_pct": 50.0
+  },
+  "Money Heist": {
+    "platform": "Netflix",
+    "lang": "es",
+    "names": [
+      {
+        "name": "Nairobi",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Tokio",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Policia",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Nacional",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Salvador",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Dali",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Lacasa",
+        "tokens": 2,
+        "risk": "medium"
+      }
+    ],
+    "high_risk_count": 2,
+    "medium_risk_count": 4,
+    "total_names": 7,
+    "error_rate_pct": 57.1
+  },
+  "Squid Game": {
+    "platform": "Netflix",
+    "lang": "ko",
+    "names": [
+      {
+        "name": "Gi-hun",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Sang-woo",
+        "tokens": 4,
+        "risk": "high"
+      },
+      {
+        "name": "Il-nam",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Hwang",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Sae-byeok",
+        "tokens": 5,
+        "risk": "high"
+      }
+    ],
+    "high_risk_count": 4,
+    "medium_risk_count": 1,
+    "total_names": 5,
+    "error_rate_pct": 90.0
+  },
+  "The Last of Us": {
+    "platform": "Max",
+    "lang": "en",
+    "names": [
+      {
+        "name": "Ellie",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Cordyceps",
+        "tokens": 4,
+        "risk": "high"
+      },
+      {
+        "name": "FEDRA",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Fireflies",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Clicker",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Bloater",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Tess",
+        "tokens": 1,
+        "risk": "low"
+      },
+      {
+        "name": "Marlene",
+        "tokens": 2,
+        "risk": "medium"
+      }
+    ],
+    "high_risk_count": 3,
+    "medium_risk_count": 2,
+    "total_names": 8,
+    "error_rate_pct": 50.0
+  }
+}

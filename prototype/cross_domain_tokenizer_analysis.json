@@ -1,0 +1,184 @@
+{
+  "Healthcare (drug names)": {
+    "names": [
+      {
+        "name": "Metoprolol",
+        "tokens": 4,
+        "risk": "high"
+      },
+      {
+        "name": "Xarelto",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Apixaban",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Semaglutide",
+        "tokens": 5,
+        "risk": "high"
+      },
+      {
+        "name": "Lisinopril",
+        "tokens": 4,
+        "risk": "high"
+      },
+      {
+        "name": "Atorvastatin",
+        "tokens": 5,
+        "risk": "high"
+      },
+      {
+        "name": "Eliquis",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Hydrochlorothiazide",
+        "tokens": 5,
+        "risk": "high"
+      },
+      {
+        "name": "Ozempic",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Warfarin",
+        "tokens": 3,
+        "risk": "high"
+      }
+    ],
+    "high": 10,
+    "medium": 0,
+    "total": 10,
+    "error_risk_pct": 100.0
+  },
+  "Healthcare (clinical terms)": {
+    "names": [
+      {
+        "name": "Tachycardia",
+        "tokens": 4,
+        "risk": "high"
+      },
+      {
+        "name": "Sepsis",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Anticoagulant",
+        "tokens": 5,
+        "risk": "high"
+      },
+      {
+        "name": "Echocardiogram",
+        "tokens": 5,
+        "risk": "high"
+      },
+      {
+        "name": "Nephrology",
+        "tokens": 2,
+        "risk": "medium"
+      }
+    ],
+    "high": 3,
+    "medium": 2,
+    "total": 5,
+    "error_risk_pct": 80.0
+  },
+  "Education (STEM lecture terms)": {
+    "names": [
+      {
+        "name": "Eigenvalue",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Stoichiometry",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Mitochondria",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Fourier",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Lagrangian",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Polymorphism",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Photosynthesis",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Derivative",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Entropy",
+        "tokens": 2,
+        "risk": "medium"
+      },
+      {
+        "name": "Covalent",
+        "tokens": 3,
+        "risk": "high"
+      }
+    ],
+    "high": 7,
+    "medium": 3,
+    "total": 10,
+    "error_risk_pct": 85.0
+  },
+  "Legal (court terms)": {
+    "names": [
+      {
+        "name": "Voir dire",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Habeas corpus",
+        "tokens": 4,
+        "risk": "high"
+      },
+      {
+        "name": "Estoppel",
+        "tokens": 3,
+        "risk": "high"
+      },
+      {
+        "name": "Subpoena",
+        "tokens": 4,
+        "risk": "high"
+      },
+      {
+        "name": "Tort",
+        "tokens": 1,
+        "risk": "low"
+      }
+    ],
+    "high": 4,
+    "medium": 0,
+    "total": 5,
+    "error_risk_pct": 80.0
+  }
+}

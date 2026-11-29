@@ -1,0 +1,13 @@
+title,media_type,original_language,genres,release_date,platform,captions_documented,audio_description_documented,audio_description_source,accessible_languages,data_source
+The Godfather,movie,en,Drama,,Netflix,True,False,manual public research,"en, es",TMDb (metadata) + manual public research (accessibility)
+The Godfather,movie,en,Drama,,Max,True,True,manual public research,en,TMDb (metadata) + manual public research (accessibility)
+Forrest Gump,movie,en,Drama,,Netflix,True,True,manual public research,"en, es, fr",TMDb (metadata) + manual public research (accessibility)
+Breaking Bad,tv,en,Drama,,Netflix,True,True,manual public research,"en, es, pt",TMDb (metadata) + manual public research (accessibility)
+The Boys,tv,en,Drama,,Max,True,True,manual public research,en,TMDb (metadata) + manual public research (accessibility)
+The Boys,tv,en,Drama,,Amazon Prime Video,True,True,manual public research,"en, es",TMDb (metadata) + manual public research (accessibility)
+Meg 2: The Trench,movie,en,Drama,,Max,UNKNOWN,UNKNOWN,no source found,,TMDb (metadata) + no source found (accessibility)
+The Last of Us,tv,en,Drama,,Max,UNKNOWN,UNKNOWN,no source found,,TMDb (metadata) + no source found (accessibility)
+Avatar: The Way of Water,movie,en,Drama,,Disney Plus,UNKNOWN,UNKNOWN,no source found,,TMDb (metadata) + no source found (accessibility)
+Mi Vida Loca,movie,es,Drama,,Tubi,UNKNOWN,UNKNOWN,no source found,,TMDb (metadata) + no source found (accessibility)
+Money Heist,tv,es,Drama,,Netflix,True,True,manual public research,"es, en",TMDb (metadata) + manual public research (accessibility)
+Your Name.,movie,ja,Drama,,Netflix,True,False,manual public research,"ja, en",TMDb (metadata) + manual public research (accessibility)

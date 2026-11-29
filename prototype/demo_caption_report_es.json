@@ -1,0 +1,70 @@
+{
+  "file": "built-in Spanish demo [lang=es]",
+  "cue_count": 4,
+  "duration_covered": 13.0,
+  "violations": [
+    {
+      "cue": 1,
+      "start": 1.0,
+      "rule": "line_length",
+      "detail": "48 chars exceeds 42 char limit",
+      "text_preview": "No sabia que ibas a volver tan pronto a la casa."
+    },
+    {
+      "cue": 2,
+      "start": 4.0,
+      "rule": "reading_speed",
+      "detail": "23.6 cps exceeds 17.0 cps limit",
+      "text_preview": "Dijo que el operativo empezaria manana por la tarde, listo."
+    },
+    {
+      "cue": 2,
+      "start": 4.0,
+      "rule": "line_length",
+      "detail": "59 chars exceeds 42 char limit",
+      "text_preview": "Dijo que el operativo empezaria manana por la tarde, listo."
+    },
+    {
+      "cue": 3,
+      "start": 10.0,
+      "rule": "reading_speed",
+      "detail": "34.5 cps exceeds 17.0 cps limit",
+      "text_preview": "\u00bfQuien te lo dijo? \u00bfFue Raquel Murillo o fue el Profesor qui"
+    },
+    {
+      "cue": 3,
+      "start": 10.0,
+      "rule": "line_length",
+      "detail": "69 chars exceeds 42 char limit",
+      "text_preview": "\u00bfQuien te lo dijo? \u00bfFue Raquel Murillo o fue el Profesor qui"
+    }
+  ],
+  "ad_gaps": [
+    {
+      "after_cue": 2,
+      "start": 6.5,
+      "end": 10.0,
+      "seconds": 3.5
+    }
+  ],
+  "summary": {
+    "cues": 4,
+    "violations_total": 5,
+    "violations_by_rule": {
+      "line_length": 3,
+      "reading_speed": 2
+    },
+    "violation_rate_pct": 75.0,
+    "ad_insertable_gaps": 1,
+    "ad_describable_seconds": 3.5,
+    "thresholds": {
+      "lang": "es",
+      "max_cps": 17.0,
+      "max_line_chars": 42,
+      "max_lines": 2,
+      "min_cue_s": 0.833,
+      "max_cue_s": 7.0,
+      "ad_gap_s": 2.5
+    }
+  }
+}

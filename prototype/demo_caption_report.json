@@ -1,0 +1,128 @@
+{
+  "file": "built-in demo",
+  "cue_count": 6,
+  "duration_covered": 24.0,
+  "violations": [
+    {
+      "cue": 1,
+      "start": 1.0,
+      "rule": "reading_speed",
+      "detail": "23.0 cps exceeds 20.0 cps limit",
+      "text_preview": "Previously on the show."
+    },
+    {
+      "cue": 2,
+      "start": 2.0,
+      "rule": "reading_speed",
+      "detail": "124.0 cps exceeds 20.0 cps limit",
+      "text_preview": "This cue flashes by far too fast to actually read comfortabl"
+    },
+    {
+      "cue": 2,
+      "start": 2.0,
+      "rule": "line_length",
+      "detail": "62 chars exceeds 42 char limit",
+      "text_preview": "This cue flashes by far too fast to actually read comfortabl"
+    },
+    {
+      "cue": 2,
+      "start": 2.0,
+      "rule": "min_duration",
+      "detail": "0.50s below 0.83s minimum",
+      "text_preview": "This cue flashes by far too fast to actually read comfortabl"
+    },
+    {
+      "cue": 3,
+      "start": 6.0,
+      "rule": "reading_speed",
+      "detail": "34.8 cps exceeds 20.0 cps limit",
+      "text_preview": "[door slams] / He's gone. He took everything with him and he"
+    },
+    {
+      "cue": 3,
+      "start": 6.0,
+      "rule": "line_length",
+      "detail": "74 chars exceeds 42 char limit",
+      "text_preview": "[door slams] / He's gone. He took everything with him and he"
+    },
+    {
+      "cue": 4,
+      "start": 8.4,
+      "rule": "reading_speed",
+      "detail": "26.3 cps exceeds 20.0 cps limit",
+      "text_preview": "Wait. This cue overlaps the one before it."
+    },
+    {
+      "cue": 4,
+      "start": 8.4,
+      "rule": "overlap",
+      "detail": "starts 0.10s before previous cue ends",
+      "text_preview": "Wait. This cue overlaps the one before it."
+    },
+    {
+      "cue": 5,
+      "start": 15.0,
+      "rule": "reading_speed",
+      "detail": "25.3 cps exceeds 20.0 cps limit",
+      "text_preview": "Three lines / is one line / too many here."
+    },
+    {
+      "cue": 5,
+      "start": 15.0,
+      "rule": "line_count",
+      "detail": "3 lines exceeds 2 line limit",
+      "text_preview": "Three lines / is one line / too many here."
+    },
+    {
+      "cue": 6,
+      "start": 16.5,
+      "rule": "line_length",
+      "detail": "72 chars exceeds 42 char limit",
+      "text_preview": "This cue stays on screen for eight and a half seconds which "
+    },
+    {
+      "cue": 6,
+      "start": 16.5,
+      "rule": "max_duration",
+      "detail": "8.50s above 7.0s maximum",
+      "text_preview": "This cue stays on screen for eight and a half seconds which "
+    }
+  ],
+  "ad_gaps": [
+    {
+      "after_cue": 2,
+      "start": 2.5,
+      "end": 6.0,
+      "seconds": 3.5
+    },
+    {
+      "after_cue": 4,
+      "start": 10.0,
+      "end": 15.0,
+      "seconds": 5.0
+    }
+  ],
+  "summary": {
+    "cues": 6,
+    "violations_total": 12,
+    "violations_by_rule": {
+      "reading_speed": 5,
+      "line_length": 3,
+      "min_duration": 1,
+      "overlap": 1,
+      "line_count": 1,
+      "max_duration": 1
+    },
+    "violation_rate_pct": 100.0,
+    "ad_insertable_gaps": 2,
+    "ad_describable_seconds": 8.5,
+    "thresholds": {
+      "max_cps": 20.0,
+      "max_line_chars": 42,
+      "max_lines": 2,
+      "min_cue_s": 0.833,
+      "max_cue_s": 7.0,
+      "ad_gap_s": 2.5
+    }
+  }
+}
