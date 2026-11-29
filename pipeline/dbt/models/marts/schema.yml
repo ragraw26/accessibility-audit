@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: fct_accessibility_status
+    description: >
+      Accessibility status per title-platform-observation. UNKNOWN is a
+      deliberate value meaning "no public documentation found", which the
+      scorecard reports as a finding rather than dropping as a null.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [title_key, platform_key, observed_at]
+    columns:
+      - name: title_key
+        tests:
+          - not_null
+          - relationships: { to: ref('dim_title'), field: title_key }
+      - name: platform_key
+        tests:
+          - not_null
+          - relationships: { to: ref('dim_platform'), field: platform_key }
+      - name: captions_documented
+        tests:
+          - accepted_values: { values: ['TRUE', 'FALSE', 'UNKNOWN'] }
+      - name: ad_documented
+        tests:
+          - accepted_values: { values: ['TRUE', 'FALSE', 'UNKNOWN'] }
+
+  - name: dim_title
+    columns:
+      - name: title_key
+        tests: [unique, not_null]
+
+  - name: dim_platform
+    columns:
+      - name: platform_key
+        tests: [unique, not_null]
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: tmdb_titles
+      - name: tmdb_watch_providers
+      - name: adp_directory
+        freshness:
+          warn_after: { count: 35, period: day }   # ADP directory updates monthly
+      - name: imdb_title_principals
+      - name: imdb_name_basics
+      - name: caption_research
+      - name: ner_risk_scores
